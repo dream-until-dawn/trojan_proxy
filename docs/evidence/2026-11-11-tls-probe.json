@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-11",
+  "checks": {
+    "guard_blocks_tls_bind": "PASS",
+    "guard_to_verified_tls": "PASS",
+    "certificate_rotation_fingerprint_changed": "PASS",
+    "untrusted_certificate_rejected": "PASS",
+    "mismatched_key_rejected_previous_tls_live": "PASS"
+  },
+  "limitations": ["未验证真实80/443、ACME自动签发、Trojan及跨组件事务。"],
+  "fingerprints": {
+    "before": "redacted",
+    "after": "redacted"
+  },
+  "existing_running_containers_unchanged": true,
+  "passed": true
+}
