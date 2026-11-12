@@ -1,0 +1,33 @@
+{
+  "reason": "owner chose immediate custom HTTPS extension and a fresh full 24-hour run after ingress acceptance",
+  "at_utc": "2026-11-12T06:55:35.643338Z",
+  "before": {
+    "passed": false,
+    "completed": false,
+    "started_utc": "2026-11-12T03:41:29.107542Z",
+    "duration_seconds": 86400,
+    "source_commit": "24c13370c5577e38cd20e39c5fdf32003bf362a4",
+    "samples": 195,
+    "failures": 0,
+    "deep_checks": 4,
+    "recent_failures": [],
+    "updated_utc": "2026-11-12T06:55:31.843816Z",
+    "elapsed_seconds": 11642.736271598376
+  },
+  "observer_source_commit": "22fcca85d52fa19916cd56dbd3441f687e1322ba",
+  "stopped": true,
+  "after": {
+    "passed": false,
+    "completed": false,
+    "started_utc": "2026-11-12T03:41:29.107542Z",
+    "duration_seconds": 86400,
+    "source_commit": "24c13370c5577e38cd20e39c5fdf32003bf362a4",
+    "samples": 195,
+    "failures": 0,
+    "deep_checks": 4,
+    "recent_failures": [],
+    "updated_utc": "2026-11-12T06:55:35.850455Z",
+    "elapsed_seconds": 11646.742903628387
+  },
+  "business_services_unchanged": true
+}

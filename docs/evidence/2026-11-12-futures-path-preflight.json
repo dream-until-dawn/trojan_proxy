@@ -1,0 +1,57 @@
+{
+  "revision": 18,
+  "pending": false,
+  "rules": [
+    {
+      "id": "redacted",
+      "name": "期货回测与执行 Web",
+      "port": 8001,
+      "host": "example.org",
+      "path": "/",
+      "kind": "proxy",
+      "upstream_ip": "127.0.0.1",
+      "upstream_port": 9030,
+      "strip_prefix": false,
+      "browse": false,
+      "https": true
+    }
+  ],
+  "checks": {
+    "http /futures": {
+      "status": 308,
+      "location": "https://example.org/futures",
+      "welcome_page": false,
+      "body_sha256": "redacted"
+    },
+    "http /futures/login": {
+      "status": 308,
+      "location": "https://example.org/futures/login",
+      "welcome_page": false,
+      "body_sha256": "redacted"
+    },
+    "https /": {
+      "status": 200,
+      "location": null,
+      "welcome_page": true,
+      "body_sha256": "redacted"
+    },
+    "https /futures": {
+      "status": 200,
+      "location": null,
+      "welcome_page": true,
+      "body_sha256": "redacted"
+    },
+    "https /futures/login": {
+      "status": 200,
+      "location": null,
+      "welcome_page": true,
+      "body_sha256": "redacted"
+    },
+    "https /futures-other": {
+      "status": 200,
+      "location": null,
+      "welcome_page": true,
+      "body_sha256": "redacted"
+    }
+  }
+}
