@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "backend": {
+    "id": "redacted",
+    "image_reference": "flow-analysis:flow-bc8b353",
+    "image_id": "sha256:112b0f29e19aff3533c445fe6a75600d482798da009e71639b636a157695feb9",
+    "started": "2026-11-12T13:48:29.561229196Z",
+    "health": "healthy",
+    "bindings": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "9031"
+      }
+    ],
+    "oom": false,
+    "restarts": 0
+  },
+  "checks": {
+    "/flow/api/health": {
+      "status": 200,
+      "location": null,
+      "prefixed_assets": false,
+      "body_sha256": "redacted",
+      "health": {
+        "status": "ok",
+        "db": "ok",
+        "mode": "accounts"
+      }
+    },
+    "/flow/login": {
+      "status": 200,
+      "location": null,
+      "prefixed_assets": true,
+      "body_sha256": "redacted"
+    },
+    "/flow/api/accounts": {
+      "status": 401,
+      "location": null,
+      "prefixed_assets": false,
+      "body_sha256": "redacted"
+    },
+    "/flow/accounts": {
+      "status": 307,
+      "location": "/flow/login?next=%2Faccounts",
+      "prefixed_assets": false,
+      "body_sha256": "redacted"
+    }
+  }
+}
