@@ -1,0 +1,276 @@
+{
+  "checked_utc": "2026-11-13T06:44:39.128246Z",
+  "expected_ipv4": "192.0.2.45",
+  "queries": [
+    {
+      "provider": "cloudflare",
+      "name": "example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 3601,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare",
+      "name": "example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "proxy.example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 7207,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare",
+      "name": "proxy.example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "proxy.example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "futures.example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 7207,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare",
+      "name": "futures.example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "futures.example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "flow.example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 7207,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare",
+      "name": "flow.example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "flow.example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "okx.example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 7207,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare",
+      "name": "okx.example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "cloudflare",
+      "name": "okx.example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 3601,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "name": "example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "proxy.example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 7207,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "name": "proxy.example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "proxy.example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "futures.example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 7207,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "name": "futures.example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "futures.example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "flow.example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 7207,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "name": "flow.example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "flow.example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "okx.example.org",
+      "type": "A",
+      "status": 0,
+      "answer": [
+        {
+          "type": 1,
+          "ttl": 7207,
+          "data": "192.0.2.45"
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "name": "okx.example.org",
+      "type": "AAAA",
+      "status": 0,
+      "answer": []
+    },
+    {
+      "provider": "google",
+      "name": "okx.example.org",
+      "type": "CAA",
+      "status": 0,
+      "answer": []
+    }
+  ]
+}
