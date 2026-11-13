@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "runtime": {
+    "passed": true,
+    "core": {
+      "control": {
+        "image": "ghcr.io/dream-until-dawn/trojan-proxy-control@sha256:d2847867c72079abef84467b9a9d69ca44634a992950bc096c547f97ffb54f20",
+        "config_digest": "sha256:f6a6c230ef3e3d3cef8f5386f9d81971af41832039712bbc82a0d88c96e63109",
+        "source": "aaba6a9ceaa35a74f058a9f9ba6aa6c066184ebc",
+        "started": "2026-11-13T08:29:11.616225001Z",
+        "restarts": 0,
+        "runtime_uid": 10001,
+        "runtime_capabilities_verified": true
+      },
+      "admin-gateway": {
+        "image": "ghcr.io/dream-until-dawn/trojan-proxy-gateway@sha256:18216cd296b155555dc0cb190bd7698943d54d470482bc4fb3ff826d3e4fe1e5",
+        "config_digest": "sha256:cb64d3d73aed61fd610321fb188c4e142ac8c706abdab0c3ac42e3e66f11e929",
+        "source": "aaba6a9ceaa35a74f058a9f9ba6aa6c066184ebc",
+        "started": "2026-11-13T08:29:11.144928407Z",
+        "restarts": 0,
+        "runtime_uid": 10001,
+        "runtime_capabilities_verified": true
+      },
+      "vpn-runner": {
+        "image": "ghcr.io/dream-until-dawn/trojan-proxy-runner@sha256:e9f17e2b52ecbc6f7cb45693110b78c92e6d1e59836ebf7d826ce8fc7dc68737",
+        "config_digest": "sha256:cd930f4bd5b1311159c28e476e19954619f73a8752dbceac36981d8286f7a5b1",
+        "source": "4380b7e19b567449e2b8f15901617b99b9e8e0b7",
+        "started": "2026-11-11T15:00:36.79856231Z",
+        "restarts": 0,
+        "runtime_uid": 10002,
+        "runtime_capabilities_verified": true
+      }
+    },
+    "revision": 30,
+    "format": 6,
+    "pending": false,
+    "admin_domain": "proxy.example.org",
+    "admin_path": "",
+    "registered_domains": [
+      "proxy.example.org",
+      "futures.example.org",
+      "flow.example.org",
+      "okx.example.org"
+    ],
+    "access_logging_configured": true
+  },
+  "trusted_tls": {
+    "example.org": {
+      "trusted_hostname_tls": true,
+      "fingerprint": "redacted",
+      "not_after": "Feb  9 13:50:03 2027 GMT"
+    },
+    "proxy.example.org": {
+      "trusted_hostname_tls": true,
+      "fingerprint": "redacted",
+      "not_after": "Feb 11 07:50:15 2027 GMT"
+    },
+    "futures.example.org": {
+      "trusted_hostname_tls": true,
+      "fingerprint": "redacted",
+      "not_after": "Feb 11 07:50:14 2027 GMT"
+    },
+    "flow.example.org": {
+      "trusted_hostname_tls": true,
+      "fingerprint": "redacted",
+      "not_after": "Feb 11 07:50:14 2027 GMT"
+    },
+    "okx.example.org": {
+      "trusted_hostname_tls": true,
+      "fingerprint": "redacted",
+      "not_after": "Feb 11 07:50:14 2027 GMT"
+    }
+  },
+  "owner_independent_new_entry_login_and_confirmation": true,
+  "trojan_child_unchanged": true,
+  "first_candidate_expired_and_rolled_back": {
+    "expired_beijing": "2026-11-13 16:53:38",
+    "rollback_revision": 28,
+    "completed_new_entry_login_requests": 0
+  },
+  "futures_root_staged": {
+    "passed": true,
+    "public_route_changed": false,
+    "original_web_stopped": false,
+    "private_compose": "/opt/example-gateway/backups/redacted",
+    "local_port": 9033,
+    "domain": "futures.example.org",
+    "root_login": 200,
+    "unauthenticated_api": 401,
+    "original_web_unchanged": true,
+    "image_config": "sha256:f135f0b7300532f9f8358ab4254bf08ba29cef6a565e2929aa61f60a85d73677",
+    "container": "redacted"
+  },
+  "business_domain_rules_applied": false
+}
