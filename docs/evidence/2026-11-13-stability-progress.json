@@ -1,0 +1,19 @@
+{
+  "running": true,
+  "observer_source_unchanged": true,
+  "summary": {
+    "passed": false,
+    "completed": false,
+    "started_utc": "2026-11-12T08:26:48.816206Z",
+    "duration_seconds": 86400,
+    "source_commit": "bbd0f115cf94d418370da11f8f3f3853a82824c2",
+    "samples": 1050,
+    "failures": 0,
+    "deep_checks": 18,
+    "recent_failures": [],
+    "updated_utc": "2026-11-13T01:55:51.810763Z",
+    "elapsed_seconds": 62942.994563336484
+  },
+  "expected_finish_utc": "2026-11-13T08:26:48Z",
+  "private_output": "/opt/example-gateway/backups/redacted"
+}
