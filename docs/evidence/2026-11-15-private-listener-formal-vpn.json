@@ -1,0 +1,37 @@
+{
+  "port": 443,
+  "runner_started": "2026-11-15T06:49:21.083282875Z",
+  "checks": {
+    "local_tls": {
+      "tls": "TLSv1.3",
+      "certificate_sha256": "redacted"
+    },
+    "direct_google_http": {
+      "status_line": "HTTP/1.1 204 No Content"
+    },
+    "trojan_google_domain_http": {
+      "status_line": "HTTP/1.1 204 No Content"
+    },
+    "google_ipv4_dns": [
+      "198.51.100.10",
+      "198.51.100.11",
+      "198.51.100.12",
+      "198.51.100.13",
+      "198.51.100.14",
+      "198.51.100.15",
+      "198.51.100.16",
+      "198.51.100.17"
+    ],
+    "trojan_google_ip_http": {
+      "status_line": "HTTP/1.1 204 No Content"
+    },
+    "trojan_google_https": {
+      "status_line": "HTTP/1.1 204 No Content",
+      "inner_tls_verified": true
+    },
+    "wrong_password": {
+      "rejected": true,
+      "error_type": "EOFError"
+    }
+  }
+}
