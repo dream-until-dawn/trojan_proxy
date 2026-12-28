@@ -1,3 +1,4 @@
+import { register } from "./main.js";
 import { request } from "./auth.js";
 
 let snapshot = null;
@@ -67,7 +68,7 @@ function render() {
     if (target.protocol === "https:" || (target.protocol === "http:" && target.hostname === "127.0.0.1")) {
       link.href = target.href; link.textContent = `打开候选入口 ${target.href}`;
     }
-    const currentBase = new URL("./", import.meta.url);
+    const currentBase = new URL("./", document.baseURI);
     const targetPath = target.pathname.endsWith("/") ? target.pathname : `${target.pathname}/`;
     document.querySelector("#site-confirm").disabled = currentBase.origin !== target.origin || currentBase.pathname !== targetPath || Date.now() >= snapshot.deadline * 1000;
   }
@@ -192,3 +193,5 @@ document.addEventListener("configuration-changed", event => {
   const change = event.detail;
   if (snapshot && change.kind !== "settings" && snapshot.revision === change.before) snapshot.revision = change.after;
 });
+
+register(refreshSettings);

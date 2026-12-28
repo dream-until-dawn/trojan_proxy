@@ -70,7 +70,7 @@ func TestSubscriptionHTTPAuthorizationAndScope(t *testing.T) {
 	token := parsed.Query().Get("token")
 	for _, query := range []string{"", "?token=invalid", "?token=" + token + "&token=" + token, "?token=" + token + "&url=https://untrusted.invalid", "?token=%zz"} {
 		w := call("GET", "/subscription/clash"+query, "", "", "")
-		if w.Code != 404 || strings.Contains(w.Body.String(), "profile-secret-sentinel") || strings.Contains(w.Body.String(), token) {
+		if w.Code != 404 || w.Body.String() != "404 page not found\n" || strings.Contains(w.Body.String(), "profile-secret-sentinel") || strings.Contains(w.Body.String(), token) {
 			t.Fatal("invalid subscription disclosed profile/token", w.Code)
 		}
 	}

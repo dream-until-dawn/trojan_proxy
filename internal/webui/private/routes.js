@@ -1,3 +1,4 @@
+import { register } from "./main.js";
 import { request } from "./auth.js";
 
 let revision = 0;
@@ -92,3 +93,5 @@ document.addEventListener("configuration-changed", (event) => {
     message.textContent = "VPN修订已更新，当前反代草稿已保留。";
   }
 });
+
+register(refreshRoutes);

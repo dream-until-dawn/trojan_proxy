@@ -1,6 +1,7 @@
+import { register } from "./main.js";
 // hash仅包含菜单名，不存储凭据。独立功能页共用内存会话与未提交草稿。
 const pages = {
-  overview: ["总览", "服务与入口，一目了然"], routes: ["反向代理", "管理公开服务与只读目录"],
+  overview: ["总览", "服务入口、证书与实时传输状态"], routes: ["反向代理", "管理公开服务与只读目录"],
   vpn: ["Trojan VPN", "连接状态与客户端配置"], access: ["网站访问", "HTTP请求明细、来源分类与滚动保留"], traffic: ["VPN 流量", "实际目的IP与最近30天流量"],
   certificates: ["证书管理", "自动签发、有效期与证书导入"], settings: ["系统设置", "网站、管理入口与网络范围"],
 };
@@ -16,7 +17,7 @@ function render(focus = false) {
   }
   document.querySelector("#page-title").textContent = pages[page][0];
   document.querySelector("#page-description").textContent = pages[page][1];
-  document.title = `${pages[page][0]} · 独用代理管理`;
+  document.title = `${pages[page][0]} · Lumen`;
   if (active && focus) { document.querySelector("#page-title").focus(); window.scrollTo(0, 0); }
 }
 // 只复制聚合状态文字，目的IP表格不会进入总览；不增加后台轮询请求。
@@ -36,3 +37,5 @@ const observer = new MutationObserver(overview);
 for (const id of ["site-current", "vpn-status", "traffic-speed", "certificate-status"]) observer.observe(document.getElementById(id), { childList: true, subtree: true, characterData: true });
 observer.observe(document.querySelector("#settings-panel"), { attributes: true, attributeFilter: ["hidden"] });
 render();
+
+register(showWorkspace);

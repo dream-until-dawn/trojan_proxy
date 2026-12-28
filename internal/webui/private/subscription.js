@@ -1,3 +1,4 @@
+import { register } from "./main.js";
 import { request } from "./auth.js";
 
 const message = document.querySelector("#subscription-message");
@@ -76,3 +77,5 @@ document.querySelector("#subscription-reveal").addEventListener("click", () => {
 document.querySelector("#subscription-clear").addEventListener("click", clearSecret);
 document.querySelector("#subscription-refresh").addEventListener("click", refreshSubscriptions);
 window.addEventListener("hashchange", () => { if (location.hash !== "#vpn") { generation++; clearSecret(); } });
+
+register(refreshSubscriptions);

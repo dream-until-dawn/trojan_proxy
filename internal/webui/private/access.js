@@ -1,3 +1,4 @@
+import { register } from "./main.js";
 import { request } from "./auth.js";
 
 // 网站HTTP元数据与VPN目的IP统计独立；只在本页手动读取，不增加持续轮询。
@@ -70,3 +71,5 @@ el("apply").addEventListener("click", async () => {
   } catch(error) {if(active) el("policy-message").textContent=error.message;}
   finally {el("apply").disabled=false;}
 });
+
+register(startAccess);

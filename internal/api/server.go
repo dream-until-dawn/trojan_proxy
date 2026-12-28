@@ -93,7 +93,7 @@ func respond(w http.ResponseWriter, status int, value any) {
 	json.NewEncoder(w).Encode(value)
 }
 
-// Handler 为所有API统一加来源校验；静态资源不承载秘密。
+// Handler 为所有API统一加来源校验；管理资源同样需要会话验证。
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { respond(w, 200, map[string]bool{"alive": true}) })
@@ -127,7 +127,14 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/access/policy/apply", s.protected(s.accessApply))
 	mux.HandleFunc("POST /api/certificates/status", s.protected(s.certificateStatus))
 	mux.HandleFunc("POST /api/certificates/import", s.protected(s.certificateImport))
+	// 对未知查询使用相同的会话检查，匿名请求不能按错误内容区分功能。
+	mux.HandleFunc("POST /api/", s.protected(http.NotFound))
 	if s.Static != nil {
+		if ui, ok := s.Static.(interface {
+			Workspace(http.ResponseWriter, *http.Request)
+		}); ok {
+			mux.HandleFunc("POST /api/workspace", s.protected(ui.Workspace))
+		}
 		mux.Handle("/", s.Static)
 	}
 	return s.withEndpointPolicy(mux)

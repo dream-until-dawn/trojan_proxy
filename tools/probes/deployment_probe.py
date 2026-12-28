@@ -1,10 +1,17 @@
 """核实获授权域名、后台候选端口和现有证书元数据，不读取私钥。"""
+import os
 import json
 import socket
+import re
+
+domain = os.environ["PROBE_DOMAIN"]
+if not re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", domain):
+    raise ValueError("请明确指定有效的测试域名")
+
 from gateway_probe import command
 
-result = {'domain': 'example.org', 'ports': []}
-result['resolved_addresses'] = sorted(set(x[4][0] for x in socket.getaddrinfo('example.org',443)))
+result = {'domain': domain, 'ports': []}
+result['resolved_addresses'] = sorted(set(x[4][0] for x in socket.getaddrinfo(domain,443)))
 for port in range(8008,7999,-1):
     sockets = []
     item = {'port':port,'available':True}
@@ -25,5 +32,5 @@ for port in range(8008,7999,-1):
         result['selected_admin_port']=port
         break
 result['certificate_metadata']=command(['docker','exec','trojan','openssl','x509',
-    '-in','/usr/src/trojan-cert/example.org/fullchain.cer','-noout','-dates','-issuer','-subject','-fingerprint','-sha256'])
+    '-in','/usr/src/trojan-cert/'+domain+'/fullchain.cer','-noout','-dates','-issuer','-subject','-fingerprint','-sha256'])
 print(json.dumps(result,ensure_ascii=False,indent=2))

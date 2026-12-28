@@ -1,748 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <meta content="noindex,nofollow,noarchive,nosnippet" name="robots"/>
-  <title>
-   独用代理管理 · 控制台
-  </title>
-  <link href="./style.css" rel="stylesheet"/>
- </head>
- <body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <title>Lumen · 安全登录</title>
+  <link href="./style.css" rel="stylesheet">
+</head>
+<body>
   <main class="auth-layout" id="login-panel">
-   <div class="auth-intro">
-    <a class="brand" href="#overview">
-     <span class="brand-mark">
-      P
-     </span>
-     Proxy Console
-    </a>
-    <span class="eyebrow">
-     你的服务器，你的控制台
-    </span>
-    <h1>
-     一个入口。
-     <br/>
-     让服务各就其位。
-    </h1>
-    <p>
-     管理反向代理、HTTPS证书与VPN连接。
-     <br/>
-     清晰可控，只为你一人开放。
-    </p>
-    <div class="auth-assurance">
-     ◈ 强口令 · 验证器 · 离线恢复码
-    </div>
-   </div>
-   <section class="login-card">
-    <h2>
-     管理员登录
-    </h2>
-    <form id="login-form">
-     <label>
-      管理员口令
-      <input autocomplete="current-password" id="password" maxlength="1024" required="" type="password"/>
-     </label>
-     <label>
-      验证方式
-      <select id="method">
-       <option value="otp">
-        验证器验证码
-       </option>
-       <option value="recovery">
-        一次性恢复码
-       </option>
-      </select>
-     </label>
-     <label>
-      验证码或恢复码
-      <input autocomplete="one-time-code" id="verification" maxlength="64" required="" type="text"/>
-     </label>
-     <button id="submit" type="submit">
-      安全登录
-     </button>
-    </form>
-    <p aria-live="polite" id="message" role="status">
-    </p>
-    <p class="hint">
-     首次部署请通过SSH隧道进入本机初始化向导，完成验证器绑定并保存恢复码。公网不提供注册入口。
-    </p>
-   </section>
-  </main>
-  <div class="app-shell" hidden="" id="dashboard">
-   <!-- 菜单只切换页面，不提交业务配置。 -->
-  <aside class="sidebar">
-    <a class="brand" href="#overview">
-     <span class="brand-mark">
-      P
-     </span>
-     Proxy Console
-    </a>
-    <p class="nav-label">
-     工作空间
-    </p>
-    <nav aria-label="管理功能">
-     <a data-nav="overview" href="#overview">
-      <span aria-hidden="true" class="nav-icon">
-       ◫
-      </span>
-      总览
-     </a>
-     <a data-nav="routes" href="#routes">
-      <span aria-hidden="true" class="nav-icon">
-       ⇄
-      </span>
-      反向代理
-     </a>
-     <a data-nav="vpn" href="#vpn">
-      <span aria-hidden="true" class="nav-icon">
-       ◇
-      </span>
-      Trojan VPN
-     </a>
-     <a data-nav="access" href="#access"><span aria-hidden="true" class="nav-icon">▦</span>网站访问</a>
-     <a data-nav="traffic" href="#traffic">
-      <span aria-hidden="true" class="nav-icon">
-       ▥
-      </span>
-      VPN 流量
-     </a>
-     <a data-nav="certificates" href="#certificates">
-      <span aria-hidden="true" class="nav-icon">
-       ▤
-      </span>
-      证书管理
-     </a>
-     <a data-nav="settings" href="#settings">
-      <span aria-hidden="true" class="nav-icon">
-       ⚙
-      </span>
-      系统设置
-     </a>
-    </nav>
-    <div class="sidebar-footer">
-     <span class="session-label">
-      <span class="status-dot">
-      </span>
-      私人管理会话
-     </span>
-     <button class="secondary" id="logout" type="button">
-      退出登录 ↗
-     </button>
-     <p>
-      刷新页面后需重新登录
-     </p>
-    </div>
-   </aside>
-   <!-- 功能页独立显示，共享内存会话及草稿。 -->
-  <main class="workspace">
-    <header class="topbar">
-     <div>
-      <p class="eyebrow">
-       PROXY CONSOLE / PRIVATE
-      </p>
-      <h1 id="page-title" tabindex="-1">
-       总览
-      </h1>
-      <p id="page-description">
-       服务与入口，一目了然
-      </p>
-     </div>
-     <span class="topbar-badge">
-      独用管理
-     </span>
-    </header>
-    <section class="page" data-page="overview" hidden="" id="page-overview">
-     <div class="welcome-banner">
-      <div>
-       <span class="eyebrow">
-        控制台概览
-       </span>
-       <h2>
-        把服务管理得井井有条。
-       </h2>
-       <p>
-        从一个安全入口，管理网站、连接与访问流量。
-       </p>
-      </div>
-      <span class="secure-badge">
-       双因素验证已通过
-      </span>
-     </div>
-     <div class="metrics-grid">
-      <article class="metric-card">
-       <span>
-        管理入口
-       </span>
-       <strong id="overview-entry">
-        正在读取…
-       </strong>
-       <a href="#settings">
-        管理入口设置 ↗
-       </a>
-      </article>
-      <article class="metric-card">
-       <span>
-        VPN状态
-       </span>
-       <strong id="overview-vpn">
-        正在读取…
-       </strong>
-       <a href="#vpn">
-        查看连接状态 ↗
-       </a>
-      </article>
-      <article class="metric-card">
-       <span>
-        实时传输
-       </span>
-       <strong id="overview-speed">
-        正在读取…
-       </strong>
-       <a href="#traffic">
-        查看VPN 流量 ↗
-       </a>
-      </article>
-      <article class="metric-card">
-       <span>
-        证书状态
-       </span>
-       <strong id="overview-certificate">
-        正在读取…
-       </strong>
-       <a href="#certificates">
-        管理HTTPS证书 ↗
-       </a>
-      </article>
-     </div>
-     <div class="panel">
-      <div class="section-heading">
-       <div>
-        <h2>
-         常用管理
-        </h2>
-        <p class="hint">
-         每项功能都有独立页面，修改前可先审阅草稿。
-        </p>
-       </div>
-       <span class="tag">
-        独用控制台
-       </span>
-      </div>
-      <div class="shortcut-grid">
-       <a href="#routes">
-        <span class="shortcut-icon">
-         ⇄
-        </span>
-        <h3>
-         反向代理
-        </h3>
-        <p>
-         连接本机服务，发布只读目录。
-        </p>
-        <span>
-         管理访问规则 →
-        </span>
-       </a>
-       <a href="#vpn">
-        <span class="shortcut-icon">
-         ◇
-        </span>
-        <h3>
-         Trojan VPN
-        </h3>
-        <p>
-         查看服务状态，下载客户端配置。
-        </p>
-        <span>
-         管理连接 →
-        </span>
-       </a>
-       <a href="#traffic">
-        <span class="shortcut-icon">
-         ▥
-        </span>
-        <h3>
-         VPN 流量
-        </h3>
-        <p>
-         查看实时速率、上下行与目的IP。
-        </p>
-        <span>
-         查看最近记录 →
-        </span>
-       </a>
-      </div>
-     </div>
-     <div class="subtle-note">
-      <span class="status-dot">
-      </span>
-      <p id="status">
-      </p>
-     </div>
-    </section>
-    <section class="page" data-page="routes" hidden="" id="page-routes">
-     <div class="panel">
-      <p id="revision">
-      </p>
-      <p class="hint" id="route-scope-hint">
-      </p>
-      <div class="table-wrap">
-       <table>
-        <thead>
-         <tr>
-          <th>
-           名称
-          </th>
-          <th>
-           入口
-          </th>
-          <th>
-           目标
-          </th>
-          <th>
-           草稿操作
-          </th>
-         </tr>
-        </thead>
-        <tbody id="route-rows">
-        </tbody>
-       </table>
-      </div>
-      <form class="form-grid" id="route-form">
-       <h3>
-        添加到草稿
-       </h3>
-       <label>
-        名称
-        <input id="route-name" maxlength="60" required=""/>
-       </label>
-       <label>
-        公开端口
-        <input id="route-port" max="65535" min="1024" placeholder="例如8001" required="" type="number"/>
-       </label>
-       <label>入口协议
-        <select id="route-protocol"><option value="http">HTTP</option><option value="https">HTTPS（当前域名证书）</option></select>
-       </label>
-       <label>
-        域名匹配（可留空）
-        <input id="route-host" maxlength="253" placeholder="留空匹配此端口所有Host"/>
-       </label>
-       <label>
-        路径前缀
-        <input id="route-path" maxlength="512" required="" value="/"/>
-       </label>
-       <label>
-        目标类型
-        <select id="route-kind">
-         <option value="proxy">
-          本机HTTP服务
-         </option>
-         <option id="files-option" value="files">
-          公开目录下载
-         </option>
-        </select>
-       </label>
-       <div id="proxy-fields">
-        <label>
-         本机上游IP
-         <input id="upstream-ip" required="" value="127.0.0.1"/>
-        </label>
-        <label>
-         本机上游端口
-         <input id="upstream-port" max="65535" min="1" required="" type="number"/>
-        </label>
-        <label class="checkbox">
-         <input id="strip-prefix" type="checkbox"/>
-         转发前去掉路径前缀
-        </label>
-       </div>
-       <div hidden="" id="files-fields">
-        <label>
-         已授权目录
-         <select id="directory-id">
-         </select>
-        </label>
-        <label class="checkbox">
-         <input id="browse" type="checkbox"/>
-         允许访问者列出目录（默认关闭）
-        </label>
-        <p class="hint">
-         目录只读，文件以附件下载；隐藏文件不发布。
-        </p>
-       </div>
-       <button type="submit">
-        添加到草稿
-       </button>
-      </form>
-      <p class="hint">
-       添加或移除仅修改当前草稿，点击下方按钮才会应用；刷新已生效规则会放弃草稿。
-      </p>
-      <label class="checkbox">
-       <input id="ack-public" type="checkbox"/>
-       我确认这些服务/目录可以公开访问，无需后台登录
-      </label>
-      <button id="apply-routes" type="button">
-       校验并应用草稿
-      </button>
-      <button class="secondary" id="refresh-routes" type="button">
-       刷新已生效规则
-      </button>
-      <p aria-live="polite" id="route-message" role="status">
-      </p>
-     </div>
-    </section>
-    <section class="page" data-page="vpn" hidden="" id="page-vpn">
-     <div class="panel">
-      <h2>
-       服务与连接
-      </h2>
-      <p id="vpn-status">
-       正在读取状态…
-      </p>
-      <p id="vpn-endpoint">
-      </p>
-      <p class="hint" id="vpn-certificate">
-      </p>
-      <label class="checkbox">
-       <input id="vpn-ack-change" type="checkbox"/>
-       我确认启停或轮换口令会影响VPN连接，轮换后需重新导入配置
-      </label>
-      <button disabled="" id="vpn-enable" type="button">
-       启用Trojan
-      </button>
-      <button disabled="" id="vpn-disable" type="button">
-       停止VPN
-      </button>
-      <button disabled="" id="vpn-rotate" type="button">
-       轮换随机口令
-      </button>
-      <button class="secondary" id="vpn-refresh" type="button">
-       刷新VPN状态
-      </button>
-      <label class="checkbox">
-       <input id="vpn-ack-secret" type="checkbox"/>
-       下载文件包含VPN口令，我会妥善保管，不分享给他人
-      </label>
-      <button disabled="" id="vpn-export" type="button">
-       下载Clash配置
-      </button>
-      <p aria-live="polite" id="vpn-message" role="status">
-      </p>
-     </div>
-     <div class="panel">
-      <div class="section-heading"><h2>客户端订阅</h2><span class="tag">Clash Verge / Clash Mi</span></div>
-      <p class="hint">在客户端添加远程订阅，粘贴链接即可导入和更新。链接能读取含VPN口令的配置，请像口令一样保管。撤销链接只阻止后续获取，已下载的节点需轮换VPN口令才能失效。</p>
-      <label>设备名称<input id="subscription-name" maxlength="40" placeholder="例如：电脑 / 手机" autocomplete="off"></label>
-      <label class="checkbox"><input id="subscription-ack" type="checkbox">我会妥善保管订阅链接，不发送给他人</label>
-      <button id="subscription-create" type="button">创建订阅链接</button>
-      <button class="secondary" id="subscription-refresh" type="button">刷新订阅列表</button>
-      <div hidden id="subscription-secret">
-       <p class="hint">原始链接仅在创建时提供一次。保存到客户端后可清除显示；丢失后撤销并重新创建。默认一年到期。</p>
-       <label>订阅链接<input id="subscription-url" type="password" readonly autocomplete="off" spellcheck="false"></label>
-       <button id="subscription-copy" type="button">复制链接</button>
-       <button class="secondary" id="subscription-reveal" type="button">显示链接</button>
-       <button class="secondary" id="subscription-clear" type="button">清除显示</button>
-      </div>
-      <table><thead><tr><th>设备</th><th>到期时间</th><th>操作</th></tr></thead><tbody id="subscription-rows"></tbody></table>
-      <p id="subscription-message" role="status" aria-live="polite"></p>
-     </div>
-    </section>
-    <section class="page" data-page="access" hidden id="page-access">
-     <div class="panel">
-      <div class="section-heading"><h2>网站请求访问统计</h2><span class="tag">HTTP / HTTPS</span></div>
-      <p class="hint">记录经本项目网关完成的请求。白名单仅分类、不限制访问；保留7天，其他来源保留30天。按当前名单重新分类。此处与VPN目的IP和速率统计独立。</p>
-      <p id="access-state" role="status"></p>
-      <form id="access-filters" class="access-filters">
-       <label>时间范围<select id="access-hours"><option value="1">最近1小时</option><option value="24" selected>最近24小时</option><option value="168">最近7天</option><option value="720">最近30天</option></select></label>
-       <label>连接来源IP<input id="access-ip" placeholder="IPv4 / IPv6" maxlength="64"></label>
-       <label>访问域名<input id="access-host" placeholder="留空为全部" maxlength="512"></label>
-       <label>路径前缀<input id="access-path" placeholder="/futures" maxlength="2048"></label>
-       <label>状态码<select id="access-class"><option value="0">全部</option><option value="2">2xx</option><option value="3">3xx</option><option value="4">4xx</option><option value="5">5xx</option><option value="1">1xx</option></select></label>
-       <label>来源分类<select id="access-trust"><option value="all">全部</option><option value="trusted">白名单 / 7天</option><option value="other">其他 / 30天</option></select></label>
-       <button id="access-refresh" type="submit">筛选并刷新</button>
-      </form>
-      <p id="access-total" class="access-total"></p>
-      <svg id="access-chart" viewBox="0 0 800 120" role="img" aria-label="筛选范围内每小时请求次数；悬停查看详情"></svg>
-      <p class="hint">记录完成时间与原始路径，不保存查询参数、请求头或正文。上下行仅计HTTP请求体与响应体字节，不等同于网络流量；WebSocket在连接关闭后记一条。包含管理及健康探测请求。</p>
-      <div class="table-wrap"><table id="access-table"><thead><tr><th>完成时间</th><th>连接IP</th><th>来源分类</th><th>域名 / 端口</th><th>方法</th><th>路径</th><th>状态</th><th>耗时</th><th>请求 / 响应</th></tr></thead><tbody id="access-rows"></tbody></table></div>
-      <div class="access-pagination"><button id="access-prev" class="secondary" type="button" disabled>上一页</button><span id="access-page"></span><button id="access-next" class="secondary" type="button" disabled>下一页</button></div>
-      <p id="access-message" role="status"></p>
-     </div>
-     <div class="panel">
-      <div class="section-heading"><h2>IP 白名单与保留期</h2><span class="tag" id="access-revision"></span></div>
-      <p class="hint">每行一个IPv4、IPv6或CIDR，最多128项。名单不提供访问授权或封禁。加入名单会立即删除该来源7天以前的历史；移出不会恢复已删除记录。修改需要最近5分钟内的双因素登录。</p>
-      <label>白名单<textarea id="access-whitelist" rows="6" spellcheck="false" placeholder="192.0.2.1&#10;2001:db8::/32"></textarea></label>
-      <label class="checkbox"><input id="access-ack" type="checkbox">我确认按当前名单重新分类，并永久清理已到期的历史记录</label>
-      <button id="access-apply" type="button">保存白名单</button>
-      <button id="access-policy-refresh" class="secondary" type="button">重新读取白名单</button>
-      <p id="access-policy-message" role="status"></p>
-     </div>
-    </section>
-    <section class="page" data-page="traffic" hidden="" id="page-traffic">
-     <div class="panel">
-      <h2>
-       流量与速率
-      </h2>
-      <p id="traffic-speed">
-      </p>
-      <p class="hint" id="traffic-live-message">
-      </p>
-      <label>
-       历史范围
-       <select id="traffic-hours">
-        <option value="1">
-         最近1小时
-        </option>
-        <option selected="" value="24">
-         最近24小时
-        </option>
-        <option value="168">
-         最近7天
-        </option>
-        <option value="720">
-         最近30天
-        </option>
-       </select>
-      </label>
-      <button class="secondary" id="traffic-refresh" type="button">
-       刷新历史记录
-      </button>
-      <p id="traffic-total">
-      </p>
-      <p class="hint" id="traffic-gap">
-      </p>
-      <svg aria-label="上下行采样网速曲线，缺失时间不连线" id="traffic-chart" role="img" viewbox="0 0 800 140">
+    <div class="art" aria-hidden="true">
+      <div class="wordmark"><svg width="34" height="34" aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="#5268e6"/><path d="M7 24L16 8h6l-9 16zM16 27l8-14 4 7-4 7z" fill="white"/></svg> Lumen</div>
+      <svg class="orbit" viewBox="0 0 600 640" fill="none">
+        <defs>
+          <linearGradient id="shine" x1="0" y1="1" x2="1" y2="0">
+            <stop stop-color="#6985ff" stop-opacity=".15"/><stop offset=".52" stop-color="#8cc9ff"/>
+            <stop offset="1" stop-color="#ae96ff" stop-opacity=".4"/>
+          </linearGradient>
+          <radialGradient id="aura"><stop stop-color="#759cff" stop-opacity=".62"/><stop offset="1" stop-color="#524eda" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="302" cy="312" r="295" fill="url(#aura)"/>
+        <g stroke="url(#shine)" stroke-width="1.3">          <ellipse cx="300" cy="315" rx="232.0" ry="90.0" transform="rotate(-62.0 300 315)"/>
+          <ellipse cx="300" cy="315" rx="230.35" ry="92.2" transform="rotate(-59.1 300 315)"/>
+          <ellipse cx="300" cy="315" rx="228.7" ry="94.4" transform="rotate(-56.2 300 315)"/>
+          <ellipse cx="300" cy="315" rx="227.05" ry="96.6" transform="rotate(-53.3 300 315)"/>
+          <ellipse cx="300" cy="315" rx="225.4" ry="98.8" transform="rotate(-50.4 300 315)"/>
+          <ellipse cx="300" cy="315" rx="223.75" ry="101.0" transform="rotate(-47.5 300 315)"/>
+          <ellipse cx="300" cy="315" rx="222.1" ry="103.2" transform="rotate(-44.6 300 315)"/>
+          <ellipse cx="300" cy="315" rx="220.45" ry="105.4" transform="rotate(-41.7 300 315)"/>
+          <ellipse cx="300" cy="315" rx="218.8" ry="107.6" transform="rotate(-38.8 300 315)"/>
+          <ellipse cx="300" cy="315" rx="217.15" ry="109.8" transform="rotate(-35.900000000000006 300 315)"/>
+          <ellipse cx="300" cy="315" rx="215.5" ry="112.0" transform="rotate(-33.0 300 315)"/>
+          <ellipse cx="300" cy="315" rx="213.85" ry="114.2" transform="rotate(-30.1 300 315)"/>
+          <ellipse cx="300" cy="315" rx="212.2" ry="116.4" transform="rotate(-27.200000000000003 300 315)"/>
+          <ellipse cx="300" cy="315" rx="210.55" ry="118.6" transform="rotate(-24.300000000000004 300 315)"/>
+          <ellipse cx="300" cy="315" rx="208.9" ry="120.80000000000001" transform="rotate(-21.4 300 315)"/>
+          <ellipse cx="300" cy="315" rx="207.25" ry="123.0" transform="rotate(-18.5 300 315)"/>
+          <ellipse cx="300" cy="315" rx="205.6" ry="125.2" transform="rotate(-15.600000000000001 300 315)"/>
+          <ellipse cx="300" cy="315" rx="203.95" ry="127.4" transform="rotate(-12.700000000000003 300 315)"/>
+          <ellipse cx="300" cy="315" rx="202.3" ry="129.6" transform="rotate(-9.800000000000004 300 315)"/>
+          <ellipse cx="300" cy="315" rx="200.65" ry="131.8" transform="rotate(-6.899999999999999 300 315)"/>
+          <ellipse cx="300" cy="315" rx="199.0" ry="134.0" transform="rotate(-4.0 300 315)"/>
+          <ellipse cx="300" cy="315" rx="197.35" ry="136.2" transform="rotate(-1.1000000000000014 300 315)"/>
+          <ellipse cx="300" cy="315" rx="195.7" ry="138.4" transform="rotate(1.7999999999999972 300 315)"/>
+          <ellipse cx="300" cy="315" rx="194.05" ry="140.6" transform="rotate(4.700000000000003 300 315)"/>
+          <ellipse cx="300" cy="315" rx="192.4" ry="142.8" transform="rotate(7.599999999999994 300 315)"/>
+          <ellipse cx="300" cy="315" rx="190.75" ry="145.0" transform="rotate(10.5 300 315)"/>
+          <ellipse cx="300" cy="315" rx="189.1" ry="147.2" transform="rotate(13.399999999999991 300 315)"/>
+          <ellipse cx="300" cy="315" rx="187.45" ry="149.4" transform="rotate(16.299999999999997 300 315)"/>
+          <ellipse cx="300" cy="315" rx="185.8" ry="151.60000000000002" transform="rotate(19.200000000000003 300 315)"/>
+          <ellipse cx="300" cy="315" rx="184.15" ry="153.8" transform="rotate(22.099999999999994 300 315)"/>
+          <ellipse cx="300" cy="315" rx="182.5" ry="156.0" transform="rotate(25.0 300 315)"/>
+          <ellipse cx="300" cy="315" rx="180.85" ry="158.2" transform="rotate(27.89999999999999 300 315)"/>
+          <ellipse cx="300" cy="315" rx="179.2" ry="160.4" transform="rotate(30.799999999999997 300 315)"/>
+          <ellipse cx="300" cy="315" rx="177.55" ry="162.60000000000002" transform="rotate(33.7 300 315)"/>
+          <ellipse cx="300" cy="315" rx="175.9" ry="164.8" transform="rotate(36.599999999999994 300 315)"/>
+          <ellipse cx="300" cy="315" rx="174.25" ry="167.0" transform="rotate(39.5 300 315)"/>
+          <ellipse cx="300" cy="315" rx="172.6" ry="169.2" transform="rotate(42.39999999999999 300 315)"/>
+          <ellipse cx="300" cy="315" rx="170.95" ry="171.4" transform="rotate(45.3 300 315)"/>
+          <ellipse cx="300" cy="315" rx="169.3" ry="173.60000000000002" transform="rotate(48.2 300 315)"/>
+          <ellipse cx="300" cy="315" rx="167.65" ry="175.8" transform="rotate(51.099999999999994 300 315)"/>
+          <ellipse cx="300" cy="315" rx="166.0" ry="178.0" transform="rotate(54.0 300 315)"/>
+          <ellipse cx="300" cy="315" rx="164.35000000000002" ry="180.2" transform="rotate(56.89999999999999 300 315)"/></g>
+        <g fill="#e8f7ff"><circle cx="125" cy="179" r="4"/><circle cx="485" cy="438" r="3"/><circle cx="452" cy="127" r="2"/></g>
       </svg>
-      <p class="hint">
-       绿色为上传，蓝色为下载；速度按实际采样时长计算。目的IP只在此鉴权后台显示。
-      </p>
-      <div class="table-wrap">
-       <table id="traffic-table">
-        <thead>
-         <tr>
-          <th>
-           目的IP
-          </th>
-          <th>
-           上传
-          </th>
-          <th>
-           下载
-          </th>
-          <th>
-           TCP连接数
-          </th>
-          <th>
-           采样
-          </th>
-         </tr>
-        </thead>
-        <tbody id="traffic-targets">
-        </tbody>
-       </table>
-      </div>
-      <button class="secondary" id="traffic-prev" type="button">
-       上一页
-      </button>
-      <span id="traffic-page">
-      </span>
-      <button class="secondary" id="traffic-next" type="button">
-       下一页
-      </button>
-      <label class="checkbox">
-       <input id="traffic-ack-clear" type="checkbox"/>
-       我确认永久清空VPN统计历史，配置和服务继续保留
-      </label>
-      <button class="secondary" id="traffic-clear" type="button">
-       清空统计历史
-      </button>
-      <p id="traffic-message" role="status">
-      </p>
-     </div>
-    </section>
-    <section class="page" data-page="certificates" hidden="" id="page-certificates">
-     <p class="hint">
-      证书来源和通知邮箱在
-      <a href="#settings">
-       系统设置
-      </a>
-      中调整。导入只暂存，确认候选设置后才会启用。
-     </p>
-     <div id="certificates-content">
-      <div class="panel">
-       <h2>
-        证书状态
-       </h2>
-       <div id="certificate-domains"></div>
-      <p id="certificate-status">
-       </p>
-       <button class="secondary" id="certificate-refresh" type="button">
-        刷新证书状态
-       </button>
-       <details>
-        <summary>
-         导入证书与私钥
-        </summary>
-        <p class="hint">
-         请先在系统设置中填写证书对应域名；页面切换会保留草稿。导入仅暂存并校验，不立即替换当前证书。需要最近5分钟内的双因素登录。
-        </p>
-        <form id="certificate-form">
-         <label>
-          完整PEM证书链
-          <input accept=".pem,.crt,.cer" id="certificate-chain" required="" type="file"/>
-         </label>
-         <label>
-          PEM私钥
-          <input accept=".pem,.key" id="certificate-key" required="" type="file"/>
-         </label>
-         <button id="certificate-import" type="submit">
-          校验并暂存证书
-         </button>
-        </form>
-        <p id="certificate-message" role="status">
-        </p>
-       </details>
-      </div>
-     </div>
-    </section>
-    <section class="page" data-page="settings" hidden="" id="page-settings">
-     <div class="panel" hidden="" id="settings-panel">
-      <h2>
-       网站与管理入口
-      </h2>
-      <p class="hint" id="site-current">
-      </p>
-      <form id="settings-form">
-       <fieldset id="settings-fields">
-        <legend id="settings-legend">
-         网站与管理入口
-        </legend>
-        <label>
-         主站 / Trojan 域名（可留空）
-         <input id="site-domain" maxlength="253" placeholder="例如 example.com，不带协议、路径或端口"/>
+      <div class="art-caption"><span></span> PRIVATE WORKSPACE</div>
+    </div>
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="compact-logo"><svg width="34" height="34" aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="#5268e6"/><path d="M7 24L16 8h6l-9 16zM16 27l8-14 4 7-4 7z" fill="white"/></svg> Lumen</div>
+      <div class="login-kicker">ACCOUNT ACCESS</div>
+      <h1 id="login-title">管理员登录</h1>
+      <p>使用口令和第二项验证进入工作台。</p>
+      <form id="login-form" method="post">
+        <label>管理员口令
+          <input autocomplete="current-password" id="password" maxlength="1024" required type="password" placeholder="输入口令">
         </label>
-        <label>附加业务域名（每行一个，最多20个）
-         <textarea id="site-domains" rows="5" placeholder="proxy.example.org&#10;futures.example.org&#10;flow.example.org&#10;okx.example.org"></textarea>
+        <label>验证方式
+          <select id="method"><option value="otp">手机验证器</option><option value="recovery">离线恢复码</option></select>
         </label>
-        <p class="hint">附加域名必须是主站的子域名；各自自动申请及续期证书，不需要DNS密钥。先登记域名，再添加对应Host的HTTPS反代。证书未就绪不会转发该域业务；主站与Trojan身份继续保留。</p>
-        <label>管理入口方式
-         <select id="site-admin-mode"><option value="port">独立HTTPS端口</option><option value="path">网站HTTPS路径</option><option value="domain">独立子域名（推荐）</option></select>
+        <label><span id="verify-label">动态验证码</span>
+          <input autocomplete="one-time-code" id="verification" maxlength="64" required type="text" spellcheck="false">
         </label>
-        <label id="site-admin-domain-field" hidden>后台子域名
-         <input id="site-admin-domain" maxlength="253" placeholder="proxy.example.org，须在上方登记" disabled>
-        </label>
-        <label id="site-admin-port-field">
-         后台HTTPS端口
-         <input id="site-admin-port" max="65535" min="1024" required="" type="number"/>
-        </label>
-        <label id="site-admin-path-field" hidden="">管理路径
-         <input id="site-admin-path" maxlength="128" value="/proxy" placeholder="例如/proxy，不带尾斜杠" disabled=""/>
-        </label>
-        <label>
-         证书来源
-         <select id="site-certificate-source">
-          <option value="none">
-           无域名，使用HTTP
-          </option>
-          <option value="automatic">
-           自动申请并续期
-          </option>
-          <option value="imported">
-           导入可信证书
-          </option>
-         </select>
-        </label>
-        <label>
-         证书通知邮箱（可选）
-         <input id="site-acme-email" maxlength="254" type="email"/>
-        </label>
-        <p class="hint">
-         无域名时通过SSH隧道管理。有域名时需将DNS指向此服务器，并放行80/443。证书就绪后自动升级到HTTPS。更改后台端口时还需放行新端口；5分钟内未确认会恢复原入口。
-        </p>
-        <details>
-         <summary>
-          VPN网络设置
-         </summary>
-         <label>
-          Trojan引擎／旧入口端口
-          <input id="site-vpn-port" max="65535" min="1024" required="" type="number"/>
-         </label>
-         <label class="check"><input id="site-shared-443" type="checkbox"/>网站与Trojan共享443，正常浏览器显示网页</label>
-         <label class="check"><input id="site-vpn-loopback" type="checkbox"/>关闭旧VPN公网入口，仅允许网关通过回环访问引擎</label>
-         <p class="muted">先在全部设备确认443代理正常，再勾选仅回环监听；会短暂重连VPN，节点口令和订阅链接不变。回退共享前须先撤销仅回环监听。</p>
-         <p class="muted">确认共享设置后，订阅和下载使用443；原引擎端口保留，待所有设备更新验收后再关闭旧公网入口。此处不要将引擎端口改为443。</p>
-         <label>
-          公网DNS解析器
-          <input id="site-resolver" placeholder="9.9.9.9:53" required=""/>
-         </label>
-         <label>
-          服务器自身IP（每行一个）
-          <textarea id="site-addresses" placeholder="填写实际公网IP，以及需要保护的其他自身IP" rows="3"></textarea>
-         </label>
-         <p class="hint">
-          启用VPN前必须核实自身IP和云安全组。内控端口及部署保护地址始终保留保护；端口变更后需要重新下载客户端配置。
-         </p>
-        </details>
-        <details>
-         <summary>
-          公开目录范围
-         </summary>
-         <p class="hint">
-          仅能选择部署时显式挂载的只读目录及其中的子目录。这里只定义范围，添加公开访问规则后才会对外提供下载。
-         </p>
-         <div id="site-directories">
-         </div>
-         <button class="secondary" id="site-add-directory" type="button">
-          添加目录绑定
-         </button>
-        </details>
-        <label class="checkbox">
-         <input id="site-ack-change" type="checkbox"/>
-         我已保存路由草稿，确认入口或VPN设置变更可能影响现有连接
-        </label>
-        <button id="site-propose" type="submit">
-         创建候选设置
-        </button>
-       </fieldset>
+        <button id="submit" type="submit">登录工作台 <span aria-hidden="true">→</span></button>
       </form>
-      <div hidden="" id="site-pending">
-       <h3>
-        等待入口确认
-       </h3>
-       <p id="site-pending-summary">
-       </p>
-       <p>
-        <a id="site-candidate-link" rel="noopener noreferrer" target="_blank">
-        </a>
-       </p>
-       <p class="hint">
-        如果新入口是127.0.0.1，请先建立SSH隧道。登录凭据不会自动传到新页面。
-       </p>
-       <button id="site-confirm" type="button">
-        确认此入口与设置
-       </button>
-       <button class="secondary" id="site-cancel" type="button">
-        撤回候选变更
-       </button>
-      </div>
-      <button class="secondary" id="site-refresh" type="button">
-       刷新设置并丢弃草稿
-      </button>
-      <p id="settings-message" role="status">
-      </p>
-     </div>
+      <p aria-live="polite" id="message" role="status"></p>
+      <p class="login-note"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>刷新或关闭页面后需重新登录</p>
     </section>
-    <footer class="workspace-footer">
-     PRIVATE BY DESIGN
-     <span>
-      修改先审阅，应用后生效
-     </span>
-    </footer>
-   </main>
-  </div>
-  <script src="./main.js" type="module">
-  </script>
- </body>
+  </main>
+  <div id="workspace"></div>
+  <script src="./main.js" type="module"></script>
+</body>
 </html>

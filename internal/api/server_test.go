@@ -12,6 +12,7 @@ import (
 	"github.com/dream-until-dawn/trojan_proxy/internal/auth"
 	control "github.com/dream-until-dawn/trojan_proxy/internal/runtime"
 	"github.com/dream-until-dawn/trojan_proxy/internal/storage"
+	"github.com/dream-until-dawn/trojan_proxy/internal/webui"
 )
 
 func TestAPIOriginAuthenticationAndLogout(t *testing.T) {
@@ -38,7 +39,7 @@ func TestAPIOriginAuthenticationAndLogout(t *testing.T) {
 		t.Fatal(err)
 	}
 	origin := "https://example.org:8007"
-	handler := (&Server{Auth: auth.NewService(db, key), Origins: map[string]bool{origin: true}}).Handler()
+	handler := (&Server{Static: webui.Handler(), Auth: auth.NewService(db, key), Origins: map[string]bool{origin: true}}).Handler()
 	call := func(method, path, source, token, body string) *httptest.ResponseRecorder {
 		r := httptest.NewRequest(method, path, strings.NewReader(body))
 		r.Host = "example.org:8007"
@@ -80,6 +81,9 @@ func TestAPIOriginAuthenticationAndLogout(t *testing.T) {
 	}
 	if w = call("POST", "/api/logout", origin, result.Token, "{}"); w.Code != 200 {
 		t.Fatal("退出失败")
+	}
+	if w = call("POST", "/api/workspace", origin, result.Token, "{}"); w.Code != 401 {
+		t.Fatal("退出仍可获取管理模块")
 	}
 	if w = call("POST", "/api/status", origin, result.Token, "{}"); w.Code != 401 {
 		t.Fatal("退出令牌仍有效")

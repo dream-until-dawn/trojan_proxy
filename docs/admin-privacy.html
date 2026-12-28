@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理资源隔离与公开资料治理</title>
+<style>body{margin:6vh auto;padding:0 5%;max-width:850px;font:16px/1.8 system-ui;color:#18304a;background:#f6f8fc}section{padding:16px 26px;background:white;border:1px solid #dce5f0;border-radius:16px;margin:16px 0}h2{color:#17675d;font-size:19px}code{overflow-wrap:anywhere}</style>
+<h1>管理资源隔离与公开资料治理</h1>
+<p>保留原管理域名、双因素登录、菜单深链接和订阅 URL。生产配置、数据库格式、网关与引擎保持兼容。</p>
+<section><h2>01 · 公开与受保护资源</h2>
+<p>匿名入口按名单返回登录页、登录样式及会话模块。登录成功后，当前入口的内存 Bearer 会话通过 POST 请求获取嵌入镜像的管理模板、样式与模块。内容安全策略只允许同源脚本及构建资源对应的精确哈希，不使用动态求值、令牌 URL 或 Cookie。退出、失效或离开时销毁工作区。</p>
+<p>订阅沿用原令牌与下载格式。匿名错误按 HTTP 状态返回通用信息，缺失和失效订阅与不存在的资源一致。保留本人需要的登录、限流与已认证业务提示。</p></section>
+<section><h2>02 · 界面与资料</h2>
+<p>登录页独立排版。工作区按功能分组，桌面侧栏、窄屏导航和表格均可键盘操作。公开示例使用保留域名及文档地址，生产记录移除可关联的实例信息。保留验证结论、公开制品摘要与失败记录，脱敏副本不作为原始取证材料。历史版本及第三方副本另行处理。</p></section>
+<section><h2>03 · 验证与上线</h2>
+<p>验证匿名拒绝、错误入口、过期会话、正常登录、退出、菜单切换、合法订阅下载与无效令牌。复核三个 Go 模块及文档发布门禁。单独替换控制服务前留存回滚镜像与一致性备份，核对线上修订、既有规则、订阅元数据及容器状态。异常则回退控制镜像。控制服务重启会使管理会话失效，短时间内订阅刷新可能需重试。</p></section>
+<section><h2>04 · 公开仓库的边界</h2><p>服务器原始记录放在 Git 忽略的 .work 中，不提交截图或原始配置。提交前运行 <code>python tools/release/check_public.py</code>，仍需人工核查非结构化文字。历史探针按需指定 <code>PROBE_ROOT</code>、<code>PROBE_DOMAIN</code>、<code>PROBE_CERT_DIR</code> 或独立的 <code>--domain</code>、<code>--ip</code>，不要把实际目标写回示例。旧版迁移脚本只用于对应的历史环境。</p><p>仓库历史、旧版镜像和下载包有独立的生命周期。本次不改写旧提交，不替换或重新签发已发布的 v1.0.0。订阅服务和登录页共用管理域名，继续支持现有客户端。后台域名按要求保留公网访问。</p></section>
+</html>

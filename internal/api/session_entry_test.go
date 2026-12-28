@@ -12,6 +12,7 @@ import (
 	"github.com/dream-until-dawn/trojan_proxy/internal/auth"
 	control "github.com/dream-until-dawn/trojan_proxy/internal/runtime"
 	"github.com/dream-until-dawn/trojan_proxy/internal/storage"
+	"github.com/dream-until-dawn/trojan_proxy/internal/webui"
 )
 
 func TestSessionCannotMoveBetweenAdminEntries(t *testing.T) {
@@ -35,7 +36,7 @@ func TestSessionCannotMoveBetweenAdminEntries(t *testing.T) {
 	}
 	entries := []adminentry.Endpoint{{Origin: "https://example.com", Prefix: "/proxy"},
 		{Origin: "https://proxy.example.com"}, {Origin: "https://example.com", Prefix: "/other-proxy"}}
-	server := &Server{Auth: auth.NewService(db, key), EndpointsProvider: func() []adminentry.Endpoint { return entries }}
+	server := &Server{Static: webui.Handler(), Auth: auth.NewService(db, key), EndpointsProvider: func() []adminentry.Endpoint { return entries }}
 	handler := server.Handler()
 	call := func(entry adminentry.Endpoint, path, token, body string) *httptest.ResponseRecorder {
 		r := httptest.NewRequest("POST", entry.Identity()+path, strings.NewReader(body))
@@ -71,7 +72,7 @@ func TestSessionCannotMoveBetweenAdminEntries(t *testing.T) {
 			if from == to {
 				continue
 			}
-			for _, path := range []string{"/api/status", "/api/settings/confirm", "/api/traffic/live"} {
+			for _, path := range []string{"/api/workspace", "/api/status", "/api/settings/confirm", "/api/traffic/live"} {
 				if response := call(entry, path, token, "{}"); response.Code != 401 {
 					t.Fatalf("old entry bearer authorized candidate: from=%d to=%d path=%s status=%d", from, to, path, response.Code)
 				}

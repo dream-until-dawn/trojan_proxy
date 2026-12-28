@@ -1,4 +1,5 @@
 """有界只读诊断：凭据仅在服务器内存使用，不输出原始配置或秘密。"""
+import os
 import argparse
 import hashlib
 import ipaddress
@@ -10,7 +11,7 @@ import subprocess
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--project', default='trojan-refactor')
-parser.add_argument('--deployment-config', default='/opt/example-gateway/admin.proxy.example.json')
+parser.add_argument('--deployment-config', default=os.path.join(os.environ.get('PROBE_ROOT','/opt/example-gateway'),'admin.proxy.example.json'))
 parser.add_argument('--domain', help='明确给定当前业务域名时不读取旧部署文件')
 parser.add_argument('--port',type=int,help='明确验证共享443；其他值必须等于当前实际引擎端口')
 options = parser.parse_args()

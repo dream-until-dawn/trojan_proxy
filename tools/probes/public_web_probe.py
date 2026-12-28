@@ -7,8 +7,8 @@ import socket
 import ssl
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--ip', default='192.0.2.45')
-parser.add_argument('--domain', default='example.org')
+parser.add_argument('--ip', required=True)
+parser.add_argument('--domain', required=True)
 args = parser.parse_args()
 report = {'passed': False, 'checks': {}}
 

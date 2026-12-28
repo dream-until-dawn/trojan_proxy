@@ -22,4 +22,10 @@ jobs:
       - run: python3 -m unittest discover -s tools/stability -p 'test_*.py'
       - run: python3 -m unittest discover -s tools/release -p 'test_*.py'
       - run: python3 tools/release/check_docs.py
-      - run: python3 tools/release/distribution.py --version v1.0.0
+      - run: python3 tools/release/check_public.py
+      - name: Verify reproducibility of the accepted release in its original tree
+        # 开发分支不能用旧验收材料给新源码打包。发行工作流仍严格校验当前标签。
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/stable" 34f59c2a44f50d06dc3913c1e89edad49a84bea3
+          cd "$RUNNER_TEMP/stable"
+          python3 tools/release/distribution.py --version v1.0.0

@@ -62,13 +62,13 @@ func (s *Server) withEndpointPolicy(next http.Handler) http.Handler {
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
 		if selected == nil {
-			respond(w, 404, map[string]string{"error": "管理路径不存在"})
+			http.NotFound(w, r)
 			return
 		}
 		request := r.Clone(context.WithValue(r.Context(), endpointContextKey{}, selected.Identity()))
 		if selected.Prefix != "" {
 			if r.URL.RawPath != "" || strings.ContainsAny(r.URL.Path, "\\\x00") || path.Clean(r.URL.Path) != strings.TrimSuffix(r.URL.Path, "/") {
-				respond(w, 404, map[string]string{"error": "管理路径无效"})
+				http.NotFound(w, r)
 				return
 			}
 			if r.URL.Path == selected.Prefix {

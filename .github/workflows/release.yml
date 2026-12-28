@@ -30,6 +30,7 @@ jobs:
           python3 -m unittest discover -s tools/stability -p 'test_*.py'
           python3 -m unittest discover -s tools/release -p 'test_*.py'
           python3 tools/release/check_docs.py
+          python3 tools/release/check_public.py
       - name: Bind stable distribution to accepted images and source
         env:
           RELEASE_VERSION: ${{ github.ref_name }}

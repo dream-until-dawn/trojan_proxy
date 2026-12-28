@@ -28,7 +28,7 @@ report['own_containers']=[]
 for container in json.loads(run(['docker','inspect']+ids)) if ids else []:
     if container['Config'].get('Labels',{}).get('com.docker.compose.project')=='trojan-refactor' or container['Name']=='/trojan':
         report['own_containers'].append({'id':container['Id'],'name':container['Name'],'image':container['Image'],'started':container['State']['StartedAt'],'restart_count':container['RestartCount'],'user':container['Config'].get('User','')})
-report['certificate']=ssl._ssl._test_decode_cert('/mnt/trojan/cert/example.org/fullchain.cer')
+report['certificate']=ssl._ssl._test_decode_cert(os.path.join(os.environ['PROBE_CERT_DIR'],'fullchain.cer'))
 report['memory']=run(['free','-m'])
 report['disk']=run(['df','-h',root])
 print(json.dumps(report,ensure_ascii=False,indent=2))

@@ -100,7 +100,7 @@ try:
     safe_directory('certificates/published',10001,10001,0o750)
     safe_directory('run/vpn',10002,10001,0o770)
     for source,target in [('fullchain.cer','fullchain.cer'),('private.key','private.key')]:
-        with open('/mnt/trojan/cert/example.org/'+source,'rb') as stream:body=stream.read(1024*1024+1)
+        with open(os.path.join(os.environ['PROBE_CERT_DIR'],source),'rb') as stream:body=stream.read(1024*1024+1)
         if len(body)>1024*1024:raise RuntimeError('导入证书材料过大')
         path=os.path.join(imported,target);write_file(path,body,0o640);os.chown(path,0,10001)
     changed=True

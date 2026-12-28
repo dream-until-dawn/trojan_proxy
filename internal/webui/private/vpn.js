@@ -1,3 +1,4 @@
+import { register } from "./main.js";
 import { request } from "./auth.js";
 
 let revision = 0;
@@ -65,3 +66,5 @@ document.querySelector("#vpn-export").addEventListener("click", async () => {
 document.addEventListener("configuration-changed", (event) => {
   if (["routes", "settings"].includes(event.detail.kind)) refreshVPN();
 });
+
+register(refreshVPN);

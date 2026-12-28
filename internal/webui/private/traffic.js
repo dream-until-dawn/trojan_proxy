@@ -1,3 +1,4 @@
+import { register } from "./main.js";
 import { request } from './auth.js';
 
 // 实时窗口单独轮询；历史查询仅在登录、选择范围或手动刷新时执行。
@@ -116,3 +117,5 @@ $('traffic-clear').addEventListener('click', async () => {
   } catch (error) { $('traffic-message').textContent = error.message; }
   finally { button.disabled = false; }
 });
+
+register(startTraffic);

@@ -14,14 +14,14 @@ import (
 
 func (s *Server) subscriptionError(w http.ResponseWriter, err error) {
 	status := 503
-	message := "订阅服务或VPN暂不可用"
+	message := "服务暂不可用"
 	switch {
 	case errors.Is(err, subscription.ErrDenied):
-		status = 404
-		message = "订阅不存在或已失效"
+		http.Error(w, "404 page not found", http.StatusNotFound)
+		return
 	case errors.Is(err, subscription.ErrLimit):
 		status = 429
-		message = "订阅数量或并发已达上限"
+		message = "请求已达上限"
 		w.Header().Set("Retry-After", "30")
 	case errors.Is(err, subscription.ErrName):
 		status = 400
@@ -110,7 +110,7 @@ func (s *Server) subscriptionRevoke(w http.ResponseWriter, r *http.Request) {
 // subscriptionFetch 是刻意独立的只读授权入口，不签发后台会话，不接受自选目标。
 func (s *Server) subscriptionFetch(w http.ResponseWriter, r *http.Request) {
 	if !strings.HasPrefix(requestEndpoint(r), "https://") {
-		respond(w, 403, map[string]string{"error": "订阅仅通过HTTPS提供"})
+		respond(w, 403, map[string]string{"error": "请求来源不被允许"})
 		return
 	}
 	if origin := r.Header.Get("Origin"); origin != "" {
@@ -134,8 +134,9 @@ func (s *Server) subscriptionFetch(w http.ResponseWriter, r *http.Request) {
 		s.subscriptionError(w, subscription.ErrDenied)
 		return
 	}
+	// 未配置订阅服务时，匿名访问与无效链接保持一致。
 	if s.Subscriptions == nil {
-		s.subscriptionError(w, subscription.ErrUnavailable)
+		http.NotFound(w, r)
 		return
 	}
 	body, err := s.Subscriptions.Fetch(r.Context(), query.Get("token"))
