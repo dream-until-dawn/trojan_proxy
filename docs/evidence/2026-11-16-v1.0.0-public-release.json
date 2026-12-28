@@ -61,5 +61,6 @@
     "html_pages_link_checked": 48,
     "offline_vendor_modules": 3
   },
-  "production_action": "No deployment, restart or image change; existing verified runtime preserved."
+  "production_action": "No deployment, restart or image change; existing verified runtime preserved.",
+  "scope": "Original publication only. Historic digests are not valid for the sanitized release. Commit IDs refer to the sanitized history."
 }

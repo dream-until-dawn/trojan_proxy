@@ -1,0 +1,27 @@
+{
+  "version": "v1.0.0",
+  "tag_commit": "34f59c2a44f50d06dc3913c1e89edad49a84bea3",
+  "published_images_rebuilt": false,
+  "files": {
+    "trojan-proxy-v1.0.0-source.zip": {
+      "sha256": "87e584817163c2969d26d99199325bd65237f7387e3adc609cc1bf65c42635a9",
+      "bytes": 59051040
+    },
+    "trojan-proxy-v1.0.0-source.zip.sha256": {
+      "sha256": "638642fbac24fbcf8fe66de24de7a216b7882d9fa8cad1b8f2bf87d8a4bcf00a",
+      "bytes": 98
+    },
+    "trojan-proxy-v1.0.0.manifest.json": {
+      "sha256": "7b2a28e6abba868c9b0e4b47f2745c01589af3518fbff875a58e036a1abb2844",
+      "bytes": 2139
+    },
+    "trojan-proxy-v1.0.0.zip": {
+      "sha256": "b345a952d43c9e2bcc91858f8e15938af282a44515a68a81b529f02a428166ee",
+      "bytes": 357546
+    },
+    "trojan-proxy-v1.0.0.zip.sha256": {
+      "sha256": "86d0c1e23730b6697465384328e6f01d880119402ed6e77de9d0672623e75571",
+      "bytes": 91
+    }
+  }
+}
